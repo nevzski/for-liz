@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Liz ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f3a6c5;
+    --light: #ffe3ef;
+    --burgundy: #7d294c;
+    --bg: #10080e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+#stars, #hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#stars { z-index: 0; }
+#hearts { z-index: 10; }
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .1; transform: scale(.7); }
+    to { opacity: .8; transform: scale(1.4); }
+}
+
+.glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: .16;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #d44783;
+    top: -180px;
+    left: -150px;
+}
+
+.glow.two {
+    background: #843f9f;
+    right: -180px;
+    bottom: -150px;
+}
+
+/* OPENING SCREEN */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #301426, #10080e 75%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s, visibility 1s;
+}
+
+#opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.opening-small {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--pink);
+    margin-bottom: 30px;
+}
+
+.envelope {
+    width: 190px;
+    height: 130px;
+    position: relative;
+    background: #a64c75;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 15px 60px #e77ba344;
+    animation: float 3s ease-in-out infinite;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #d27a9e;
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: white;
+    z-index: 4;
+}
+
+.paper {
+    position: absolute;
+    width: 150px;
+    height: 90px;
+    background: #ffe5ef;
+    left: 20px;
+    bottom: 10px;
+    transition: transform 1s;
+    border-radius: 4px;
+    color: #9d4168;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.envelope.open .paper {
+    transform: translateY(-85px);
+}
+
+.open-text {
+    margin-top: 45px;
+    color: #f5d7e5;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.open-sub {
+    font-size: 12px;
+    color: #a88c9c;
+    margin-top: 12px;
+}
+
+.open-button {
+    margin-top: 30px;
+    padding: 13px 26px;
+    border: 1px solid #e89abc77;
+    color: var(--pink);
+    background: #ffffff08;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTENT */
+
+#main {
+    display: none;
+    position: relative;
+    z-index: 2;
+    animation: enter 1.5s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    width: min(750px, 100%);
+    padding: 30px 22px 70px;
+    margin: auto;
+    text-align: center;
+}
+
+.top-label {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(75px, 17vw, 125px);
+    font-weight: 500;
+    margin-top: 15px;
+    background: linear-gradient(120deg, #fff, #f1a2c3, #fff0f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: titleGlow 4s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { filter: drop-shadow(0 0 5px #f09bc344); }
+    to { filter: drop-shadow(0 0 25px #f09bc377); }
+}
+
+.subtitle {
+    color: #c4a7b6;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.hero-heart {
+    color: #ed91b7;
+    font-size: 30px;
+    margin: 30px;
+    animation: beat 1.4s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+.intro {
+    max-width: 450px;
+    margin: auto;
+    color: #d1bbc8;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* PHOTO */
+
+.photo-section {
+    margin: 55px auto;
+}
+
+.photo-frame {
+    width: min(340px, 90%);
+    margin: auto;
+    padding: 10px;
+    background: linear-gradient(145deg, #e9a2c0, #75364f, #e8b1ca);
+    border-radius: 24px;
+    box-shadow: 0 20px 70px #d65c8930;
+    transform: rotate(-2deg);
+    animation: photoFloat 5s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 17px;
+}
+
+.photo-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #f4bfd5;
+    margin-top: 30px;
+}
+
+/* CARDS */
+
+.card {
+    background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+    border: 1px solid #ffffff17;
+    border-radius: 25px;
+    padding: 36px 25px;
+    margin-top: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px #0003;
+    transition: transform .4s, border-color .4s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #ed9cbe66;
+}
+
+.card-label {
+    color: #e9a0bd;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #d6c2ce;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.divider {
+    height: 1px;
+    width: 65px;
+    background: #d98aaa;
+    margin: 28px auto;
+}
+
+/* LETTER */
+
+.letter-button {
+    border: 1px solid #ed9dbd;
+    background: #e995b51a;
+    color: #ffd9e8;
+    border-radius: 40px;
+    padding: 14px 25px;
+    cursor: pointer;
+    margin-top: 28px;
+    transition: .3s;
+}
+
+.letter-button:hover {
+    background: #d9789f;
+    color: white;
+    box-shadow: 0 0 30px #d9789f66;
+}
+
+#letter {
+    display: none;
+    margin-top: 30px;
+    text-align: left;
+    background: #ffffff09;
+    border: 1px solid #ffffff16;
+    padding: 24px;
+    border-radius: 15px;
+    color: #f4d8e5;
+    line-height: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+#typed {
+    white-space: pre-wrap;
+}
+
+.cursor {
+    display: inline-block;
+    color: #f1a3c1;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* REASONS */
+
+.reasons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.reason {
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    border-radius: 16px;
+    padding: 22px 10px;
+    color: #e7cfdb;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.reason:hover {
+    background: #d8789d22;
+    transform: scale(1.04);
+}
+
+.reason span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* FINAL SURPRISE */
+
+.final-card {
+    background: linear-gradient(145deg, #71304c55, #27121f);
+    border: 1px solid #e69abb44;
+}
+
+.final-card h2 {
+    font-size: 36px;
+}
+
+.final-button {
+    border: none;
+    padding: 15px 28px;
+    color: white;
+    background: linear-gradient(120deg, #d77ba1, #93436d);
+    border-radius: 30px;
+    margin-top: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 30px #db7ca244;
+}
+
+#finalMessage {
+    display: none;
+    color: #f6c7dc;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    line-height: 1.7;
+    margin-top: 30px;
+    animation: enter 1s ease;
+}
+
+.footer {
+    margin-top: 60px;
+    color: #957c8b;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2.5;
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    animation: rise linear forwards;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+@media(max-width:500px) {
+    .photo-frame img { height: 390px; }
+    .card { padding: 30px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="hearts"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- OPENING -->
+
+<div id="opening">
+    <div class="opening-small">A SPECIAL DELIVERY ♡</div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="paper">For Liz ♡</div>
+    </div>
+
+    <div class="open-text">Someone has something for you.</div>
+    <div class="open-sub">And yes, it's all about YOU.</div>
+
+    <button class="open-button" onclick="openLetter()">
+        OPEN YOUR LETTER ♡
+    </button>
+</div>
+
+<!-- WEBSITE -->
+
+<div id="main">
+
+<main class="container">
+
+    <div class="top-label">A LITTLE SOMETHING FOR SOMEONE SPECIAL</div>
+
+    <h1 class="hero-title">Liz.</h1>
+
+    <div class="subtitle">ONE OF ONE. NO REPLACEMENTS.</div>
+
+    <div class="hero-heart">♡</div>
+
+    <p class="intro">
+        Okay so boom... I could've just sent you a normal text,
+        but where's the fun in that? I decided to make you
+        your own little corner of the internet. Don't get too used
+        to this treatment now 😭❤️
+    </p>
+
+    <!-- HER PICTURE -->
+
+    <section class="photo-section">
+        <div class="photo-frame">
+            <img
+                src="871681923_865135133323750_1364237852199547257_n.webp"
+                alt="A special picture of Liz"
+            >
+        </div>
+
+        <div class="photo-caption">
+            "Some people just have that something." ♡
+        </div>
+    </section>
+
+    <!-- FIRST CARD -->
+
+    <section class="card">
+        <div class="card-label">01 — SOMETHING I WANT YOU TO KNOW</div>
+
+        <h2>Hey, pretty girl.</h2>
+
+        <p>
+            I hope you know how special you are.
+            And no, I'm not just saying that to sound sweet 😭.
+            There's something about your energy that I genuinely appreciate.
+            You make the little moments feel worth remembering.
+        </p>
+
+        <div class="divider"></div>
+
+        <p>
+            I don't need a special occasion to remind you that
+            you're appreciated. You deserve to hear it on random Tuesdays too.
+        </p>
+    </section>
+
+    <!-- REASONS -->
+
+    <section class="card">
+        <div class="card-label">02 — THE LITTLE THINGS</div>
+
+        <h2>Things I appreciate about you.</h2>
+
+        <div class="reasons">
+
+            <div class="reason">
+                <span>🦋</span>
+                Your energy
+            </div>
+
+            <div class="reason">
+                <span>💗</span>
+                Your presence
+            </div>
+
+            <div class="reason">
+                <span>✨</span>
+                Your personality
+            </div>
+
+            <div class="reason">
+                <span>🌷</span>
+                Just being YOU
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LETTER -->
+
+    <section class="card">
+        <div class="card-label">03 — A MESSAGE FROM ME TO YOU</div>
+
+        <h2>A little letter...</h2>
+
+        <p>
+            There's something I wanted to say,
+            and I figured this was the perfect place.
+        </p>
+
+        <button class="letter-button" onclick="revealLetter()">
+            READ MY LETTER ♡
+        </button>
+
+        <div id="letter">
+            <span id="typed"></span><span class="cursor">|</span>
+        </div>
+    </section>
+
+    <!-- FINAL SURPRISE -->
+
+    <section class="card final-card">
+
+        <div class="card-label">04 — BEFORE YOU GO</div>
+
+        <h2>Waittt, one more thing.</h2>
+
+        <p>
+            I have one last reminder for you.
+            And you better read it properly 😭
+        </p>
+
+        <button class="final-button" onclick="finalSurprise()">
+            ONE LAST SURPRISE 💌
+        </button>
+
+        <div id="finalMessage">
+            Liz, you're genuinely one of my favourite people.
+            <br><br>
+            Keep being that girl. Keep smiling.
+            Keep chasing everything you want.
+            <br><br>
+            And whenever you have a bad day,
+            remember there's someone out here rooting for you.
+            <br><br>
+            YOU'RE THAT GIRL. NEVER FORGET IT. ❤️
+            <br><br>
+            <span style="font-size:30px">♡</span>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        MADE WITH LOVE, JUST FOR LIZ.
+        <br>
+        NO TEMPLATE COULD EVER DO YOU JUSTICE.
+        <br><br>
+        ♡ 2026 ♡
+    </div>
+
+</main>
+</div>
+
+<script>
+
+// CREATE STARS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+
+    let size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    stars.appendChild(star);
+}
+
+// OPENING ANIMATION
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("opening").classList.add("hide");
+
+        document.getElementById("main").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        hearts(15);
+    }, 1100);
+}
+
+// FLOATING HEARTS
+
+function hearts(amount = 5) {
+
+    for (let i = 0; i < amount; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "floating";
+
+        heart.innerHTML = ["♡", "♥", "💗", "💕"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        heart.style.color = "#f3a6c5";
+        heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+        document.getElementById("hearts").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+}
+
+setInterval(() => hearts(2), 2500);
+
+// TYPING LETTER
+
+const letterText = `Liz,
+
+I ain't even gonna lie, I'm genuinely glad I got to know you.
+
+Sometimes it's not even about the big things. It's the random conversations, the laughs, the little moments and just knowing you're there.
+
+I want you to always feel appreciated, respected and valued. I want us to keep making memories, laughing at the most random things and enjoying whatever comes our way.
+
+I'm not perfect, and I won't pretend to be. But I can promise that my intentions are genuine.
+
+You deserve the good things in life, and I hope you never forget how amazing you are.
+
+So yeahhh... that's me being soft for a minute 😭
+
+You mean a lot to me, Liz.
+
+Keep that smile. Keep being you.
+
+❤️`;
+
+let typingStarted = false;
+
+function revealLetter() {
+
+    const box = document.getElementById("letter");
+
+    if (typingStarted) {
+        box.style.display = "block";
+        return;
+    }
+
+    typingStarted = true;
+    box.style.display = "block";
+
+    let i = 0;
+
+    function type() {
+        if (i < letterText.length) {
+            document.getElementById("typed").textContent += letterText.charAt(i);
+            i++;
+
+            box.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+            setTimeout(type, 32);
+        } else {
+            document.querySelector(".cursor").style.display = "none";
+            hearts(12);
+        }
+    }
+
+    type();
+}
+
+// FINAL SURPRISE
+
+function finalSurprise() {
+
+    const message = document.getElementById("finalMessage");
+
+    message.style.display = "block";
+
+    hearts(35);
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
